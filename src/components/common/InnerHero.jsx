@@ -2,9 +2,13 @@ import Image from "next/image";
 import { Heading } from "../layout/Heading";
 import { Text } from "../layout/Text";
 import { renderHtml } from "@/utils/parseHtml";
-export default function InnerHero({ type, path_mob, path, alt, sub_title, title, title_highlight, description, children, className }) {
+export default function InnerHero({ type, path_mob, path, alt, sub_title, title, title_highlight, description, children, className, tall }) {
+  // `tall`: same sizes as the standard banner, but grows with its content (used when buttons sit inside the banner).
+  const size = tall
+    ? "h-auto min-h-[280px] sm:min-h-[360px] lg:min-h-[390px] 2xl:min-h-[550px] 3xl:min-h-[565px]"
+    : "h-screen max-h-[280px] sm:max-h-[360px] lg:max-h-[390px] 2xl:max-h-[550px] 3xl:max-h-[565px]";
   return (
-    <section className="w-full h-screen max-h-[280px] sm:max-h-[360px] lg:max-h-[390px] 2xl:max-h-[550px] 3xl:max-h-[565px] flex items-start sm:items-center py-[80px] sm:py-[60px] xl:py-[80px] 3xl:py-[100px] relative z-0">
+    <section className={`w-full ${size} flex items-start sm:items-center py-[80px] sm:py-[60px] xl:py-[80px] 3xl:py-[100px] relative z-0`}>
       <div className="w-full h-full absolute -z-1 inset-0 bg-gradient-to-b sm:bg-gradient-to-l from-[rgba(255,255,255,0)] to-[rgba(255,255,255,1)] pointer-events-none" />
       {type === "video" ? (
         <video autoPlay loop muted playsInline className="w-full h-full object-cover absolute -z-2 inset-0">
