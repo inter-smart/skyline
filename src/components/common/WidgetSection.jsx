@@ -12,7 +12,7 @@ export default function WidgetSection({ site_settings }) {
 
   const items = [
     phone && { label: "Call", icon: "call", href: `tel:${phone}`, bg: "bg-base2" },
-    { label: "Book Online", icon: "book", href: BOOK_ONLINE_URL, bg: "bg-base1" },
+    { label: "Book Online", icon: "book", href: site_settings?.online_link || BOOK_ONLINE_URL, bg: "bg-base1" },
     site_settings?.email && { label: "Email", icon: "email", href: `mailto:${site_settings.email}`, bg: "bg-base2" },
     wa && { label: "WhatsApp", icon: "whatsapp", href: `https://wa.me/${wa}`, bg: "bg-[#25D366]" },
     { label: "Make an Enquiry", icon: "enquiry", onClick: () => openDialog(), bg: "bg-base1" },

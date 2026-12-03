@@ -4,7 +4,6 @@ import { Text } from "@/components/layout/Text";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cardHover, focusRing, lines } from "./ui";
 import { renderHtml } from "@/utils/parseHtml";
-import { serviceExtras } from "@/data/serviceExtras";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import Collapsible from "@/components/common/Collapsible";
@@ -53,7 +52,7 @@ function Cards({ list, href }) {
   );
 }
 
-export default function ConditionSection({ sub_title, title, description, conditionData, slug, children }) {
+export default function ConditionSection({ sub_title, title, description, conditionData, groups, slug, children }) {
   return (
     <section className="py-[24px] lg:py-[32px] 2xl:py-[44px] bg-[#F6F6F6]">
       <div className="container">
@@ -85,7 +84,7 @@ export default function ConditionSection({ sub_title, title, description, condit
             </Collapsible>
           ) : null}
         </div>
-        <Groups items={conditionData} slug={slug} />
+        <Groups items={conditionData} groups={groups} slug={slug} />
         {children}
       </div>
     </section>
@@ -134,18 +133,9 @@ function TabSlider({ items }) {
 }
 
 // Flat CMS items (one sentence each): cards, in labelled groups where the service defines them.
-function GroupedCards({ items, slug }) {
-  const defs = serviceExtras[slug]?.conditionGroups || [{ title: null }];
-  const used = new Set();
-  const groups = defs.map((g, i) => {
-    const list = g.items
-      ? items.filter((it) => g.items.includes(it.title))
-      : i === defs.length - 1
-        ? items.filter((it) => !defs.some((d) => d.items?.includes(it.title)))
-        : [];
-    list.forEach((it) => used.add(it));
-    return { title: g.title, list };
-  });
+function GroupedCards({ items, groups: given, slug }) {
+  // `given` = titled groups straight from the API ([{ title, items }]); otherwise one untitled group
+  const groups = given?.length ? given.map((g) => ({ title: g.title, list: g.items || [] })) : [{ title: null, list: items }];
   return (
     <div className="flex flex-col gap-[20px] xl:gap-[32px]">
       {groups.filter((g) => g.list.length).map((g, gi) => (
@@ -179,9 +169,9 @@ function GroupedCards({ items, slug }) {
   );
 }
 
-function Groups({ items = [], slug }) {
+function Groups({ items = [], groups, slug }) {
   if (!items.length) return null;
-  if (!items.some((it) => lines(it?.description).length > 1)) return <GroupedCards items={items} slug={slug} />;
+  if (groups?.length || !items.some((it) => lines(it?.description).length > 1)) return <GroupedCards items={items} groups={groups} slug={slug} />;
   return (
     <Tabs defaultValue="0" className="gap-[20px] xl:gap-[30px]">
       <TabSlider items={items} />

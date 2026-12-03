@@ -6,6 +6,7 @@ import Footer from "@/components/layout/Footer";
 import { Unna as UnnaFont } from "next/font/google";
 import localFont from "next/font/local";
 import WidgetSection from "@/components/common/WidgetSection";
+import WhatsAppFloat from "@/components/common/WhatsAppFloat";
 import { Toaster } from "react-hot-toast";
 import { BookingFormContextProvider } from "@/context/BookingFormContext";
 import { fetchDropdownDataAPI, fetchFromAPI } from "@/lib/api";
@@ -82,26 +83,11 @@ export default async function RootLayout({ children }) {
             <Header site_settings={site_settings} social_links={social_links} services={services} />
             <main className="flex-grow">{children}</main>
             <WidgetSection site_settings={site_settings} />
+            <WhatsAppFloat site_settings={site_settings} />
             <Footer site_settings={site_settings} social_links={social_links} policies={policies} services={services} />
             <Toaster position="top-right" />
           </BookingFormContextProvider>
         </RecaptchaProvider>
-
-        {/* ✅ Add the Tawk.to Script here */}
-        <Script id="tawkto-script" strategy="afterInteractive">
-          {`
-            var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-            (function(){
-              var s1=document.createElement("script"),
-              s0=document.getElementsByTagName("script")[0];
-              s1.async=true;
-              s1.src='https://embed.tawk.to/690aee654ff5db195c83385f/1j99b6g18';
-              s1.charset='UTF-8';
-              s1.setAttribute('crossorigin','*');
-              s0.parentNode.insertBefore(s1,s0);
-            })();
-          `}
-        </Script>
       </body>
     </html>
   );

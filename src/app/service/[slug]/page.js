@@ -1,242 +1,85 @@
-import InnerHero from "@/components/common/InnerHero";
-import FeaturedSection from "@/components/features/service/FeaturedSection";
-import MethodUsedSection from "@/components/features/service/MethodUsedSection";
-import OurTreatmentsection from "@/components/features/service/OurTreatmentsection";
-import WhyChooseUsSection from "@/components/features/service/WhyChooseUsSection";
-import MultidisciplinarySection from "@/components/features/service/MultidisciplinarySection";
-import PatientJourneySection from "@/components/features/service/PatientJourneySection";
-import PricingInsuranceSection from "@/components/features/service/PricingInsuranceSection";
-import FaqSection from "@/components/common/FaqSection";
-import RelatedSection from "@/components/features/service/RelatedSection";
-import AppointmentSection from "@/components/features/home/AppointmentSection";
-import ConditionSection from "@/components/features/service/ConditionSection";
-import { fetchFromAPI } from "@/lib/api";
-import Page from "@/app/404/page";
-import ConsultantSection from "@/components/features/home/ConsultantSection";
-import { DefaultOgImage } from "@/data/defaultMeta";
 import { notFound } from "next/navigation";
+import { DefaultOgImage } from "@/data/defaultMeta";
+import { getServiceDetail } from "@/lib/serviceDetailV2";
+import ServicePageV2 from "@/components/features/service/v2/ServicePageV2";
+import LegacyServicePage from "@/components/features/service/LegacyServicePage";
 
+// Render on first visit, then serve from cache and refresh every 5 minutes.
+export const revalidate = 300;
+export async function generateStaticParams() {
+  return [];
+}
+
+// The API has two response shapes for `service-details`:
+//  - new: data.service (+ service_detail blocks) -> the redesigned page (ServicePageV2)
+//  - old: data.service_sections                  -> the original section-by-section page (LegacyServicePage)
+// getServiceDetail detects which one came back, so the site keeps working whichever API `.env` points at.
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const { data: serviceData, error } = await fetchFromAPI(`service-details?slug=${slug}`);
+  const res = await getServiceDetail(slug);
 
-  if (!serviceData || error) {
+  if (!res) {
     return {
       title: "Service Not Found",
       description: "The requested service could not be found.",
     };
   }
 
-  const { meta_title, meta_description, meta_keywords, title, banner_value } = serviceData;
+  // the meta fields have the same names in both shapes; only the service name differs (`title` old, `name` new)
+  const svc = res.shape === "new" ? res.service : res.data;
+  const { meta_title, meta_description, meta_keywords, title, name, banner_value } = svc;
 
+  const pageTitle = meta_title || title || name || "Our Service";
+  const description = meta_description || "Learn more about our service";
   // Use service's own banner image or fallback
   const ogImage = banner_value || DefaultOgImage;
+  const url = `${process.env.NEXT_PUBLIC_SITE_URL}/service/${slug}`;
 
   return {
-    title: meta_title || title || "Our Service",
-    description: meta_description || "Learn more about our service",
+    title: pageTitle,
+    description,
     keywords: meta_keywords || "",
 
     // Enhanced SEO fields
     openGraph: {
-      title: meta_title || title || "Our Service",
-      description: meta_description || "Learn more about our service",
+      title: pageTitle,
+      description,
       images: [
         {
           url: ogImage,
           width: 1200,
           height: 630,
-          alt: meta_title || title || "Service banner image",
+          alt: meta_title || title || name || "Service banner image",
         },
       ],
       type: "website",
-      url: `${process.env.NEXT_PUBLIC_SITE_URL}/service/${slug}`,
+      url,
     },
 
     twitter: {
       card: "summary_large_image",
-      title: meta_title || title || "Our Service",
-      description: meta_description || "Learn more about our service",
+      title: pageTitle,
+      description,
       images: [ogImage],
     },
 
     alternates: {
-      canonical: `${process.env.NEXT_PUBLIC_SITE_URL}/service/${slug}`,
+      canonical: url,
     },
   };
 }
 
-// Map template keys to components
-const TEMPLATE_COMPONENTS = {
-  "template-1": (section, undefined, id) => (
-    <FeaturedSection
-      path={section?.service_section_cms?.image_value}
-      alt={section?.service_section_cms?.image_alt_text_value}
-      sub_title={section?.title}
-      title={section?.service_section_cms?.title}
-      description={section?.service_section_cms?.description}
-      button_text={section?.service_section_cms?.button_text}
-      button_link={section?.service_section_cms?.button_link}
-      id={id}
-    />
-  ),
-
-  "template-2": (section) => (
-    <WhyChooseUsSection
-      sub_title={section?.title}
-      title={section?.service_section_cms?.title}
-      description={section?.service_section_cms?.description}
-      why_choose_list={section?.service_section_items}
-    />
-  ),
-
-  "template-3": (section, _unused, _unused2, _unused3, slug) => (
-    <ConditionSection
-      sub_title={section?.title}
-      title={section?.service_section_cms?.title}
-      description={section?.service_section_cms?.description}
-      conditionData={section?.service_section_items}
-      slug={slug}
-    />
-  ),
-
-  "template-4": (section, _unused, _unused2, _unused3, slug) => (
-    <OurTreatmentsection
-      sub_title={section?.title}
-      title={section?.service_section_cms?.title}
-      treatments={section?.service_section_items}
-      slug={slug}
-    />
-  ),
-
-  "template-5": (section) => (
-    <MethodUsedSection
-      sub_title={section?.title}
-      title={section?.service_section_cms?.title}
-      description={section?.service_section_cms?.description}
-      why_choose_list={section?.service_section_items}
-    />
-  ),
-
-  "template-6": (section) => (
-    <MultidisciplinarySection
-      path={section?.service_section_cms?.image_value}
-      alt={section?.service_section_cms?.image_alt_text_value}
-      sub_title={section?.title}
-      title={section?.service_section_cms?.title}
-      description={section?.service_section_cms?.description}
-      procedure_list={section?.service_section_items}
-    />
-  ),
-
-  "template-7": (section) => (
-    <PatientJourneySection
-      sub_title={section?.title}
-      title={section?.service_section_cms?.title}
-      description={section?.service_section_cms?.description}
-      Disciplinary_list={section?.service_section_items}
-    />
-  ),
-
-  "template-8": (section, _unused1, _unused2, consultants) => {
-    if (!consultants || consultants.length === 0) {
-      return null;
-    }
-
-    return (
-      <ConsultantSection
-        variant="servicedetail"
-        pre_title={section?.title}
-        title={section?.service_section_cms?.title}
-        description={section?.service_section_cms?.description}
-        consultants={consultants}
-      />
-    );
-  },
-
-  "template-9": (section) => (
-    <PricingInsuranceSection
-      sub_title={section?.title}
-      title={section?.service_section_cms?.title}
-      description={section?.service_section_cms?.description}
-      plan_benefit_list={section?.service_section_items}
-    />
-  ),
-
-  "template-10": (section) => (
-    <FaqSection
-      sub_title={section?.title}
-      title={section?.service_section_cms?.title}
-      description={section?.service_section_cms?.description}
-      faqData={section?.service_section_items}
-    />
-  ),
-
-  "template-11": (section, related_services_list) => (
-    <RelatedSection
-      sub_title={section?.title}
-      title={section?.service_section_cms?.title}
-      description={section?.service_section_cms?.description}
-      services={related_services_list}
-    />
-  ),
-
-  "template-12": (section) => (
-    <AppointmentSection
-      bannerImage="/images/serviceDetailBg.jpg"
-      sub_title={section?.title}
-      title={section?.service_section_cms?.title}
-      description={section?.service_section_cms?.description}
-      path={section?.service_section_cms?.image_value}
-      alt={section?.service_section_cms?.image_alt_text_value || "Appointment"}
-      button_link={section?.service_section_cms?.button_link}
-      button_text={section?.service_section_cms?.button_text}
-    />
-  ),
-};
-
 export default async function Service({ params }) {
-  const { data, error } = await fetchFromAPI(`service-details?slug=${params.slug}`);
+  const { slug } = await params;
+  const res = await getServiceDetail(slug);
 
-  if (error || !data) {
+  if (!res) {
     notFound();
   }
 
-  const {
-    id,
-    banner_value,
-    banner_mobile_value,
-    banner_alt_text_value,
-    banner_pre_title,
-    banner_title,
-    banner_description,
-    service_sections,
-    related_services_list,
-    consultants,
-  } = data;
+  if (res.shape === "legacy") {
+    return <LegacyServicePage data={res.data} slug={slug} />;
+  }
 
-  // Helper to find a section by template key
-  return (
-    <>
-      {/* ✅ Hero Section */}
-      {banner_value && (
-        <InnerHero
-          type="image"
-          path={banner_value}
-          path_mob={banner_mobile_value}
-          sub_title={banner_pre_title}
-          title={banner_title}
-          description={banner_description}
-        />
-      )}
-
-      {/* ✅ Dynamically Render All Templates */}
-      {service_sections?.map((section) => {
-        const key = section?.service_section_template?.key;
-        const RenderComponent = TEMPLATE_COMPONENTS[key];
-        if (!RenderComponent) return null; // skip unknown template
-        return <div key={section?.id}>{RenderComponent(section, related_services_list, id, consultants, params?.slug)}</div>;
-      })}
-    </>
-  );
+  return <ServicePageV2 service={res.service} site={res.site} slug={slug} />;
 }

@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { fetchFromAPI } from "@/lib/api";
+import { collectSubServiceSlugs } from "@/lib/serviceDetailV2";
 
 const baseUrl = "https://skylinehospitals.co.uk";
 
@@ -64,25 +65,12 @@ async function getServiceRoutes() {
       try {
         const { data: detail, error: detailError } = await fetchFromAPI(`service-details?slug=${slug}`);
 
-        if (detailError || !detail?.service_sections?.length) {
+        if (detailError || !detail) {
           return [];
         }
 
-        const subSlugs = new Set();
-
-        for (const section of detail.service_sections) {
-          const templateKey = section?.service_section_template?.key;
-          if (templateKey !== "template-3" && templateKey !== "template-4") {
-            continue;
-          }
-
-          for (const item of section?.service_section_items || []) {
-            const subSlug = item?.sub_service?.slug;
-            if (subSlug) {
-              subSlugs.add(subSlug);
-            }
-          }
-        }
+        // works with the old (`service_sections`) and the new (`service.service_detail`) response shapes
+        const subSlugs = collectSubServiceSlugs(detail);
 
         return [...subSlugs].map((subSlug) => toRoute(`/service/${slug}/${subSlug}`, 0.6));
       } catch {

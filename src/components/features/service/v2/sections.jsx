@@ -30,17 +30,27 @@ import {
 const bodyText = "text-[13px] lg:text-[15px] 2xl:text-[17px] 3xl:text-[18px] text-[#1E1E1E] leading-[1.6]";
 
 /* ── Hero: the site's own InnerHero (same type, spacing, alignment as every inner page) with the booking CTA inside ── */
-export function ServiceHero({ sub_title, title, description, image, image_mobile, alt, bookingHref, phone, fees }) {
+export function ServiceHero({ sub_title, title, description, image, image_mobile, alt, buttons }) {
   return (
     <InnerHero tall type="image" path={image || "/images/serviceDetailBg.jpg"} path_mob={image_mobile || image || "/images/serviceDetailBg.jpg"} alt={alt} sub_title={sub_title} title={title} description={description}>
-      {fees?.length ? (
-        <ul className="mt-[18px] flex flex-wrap justify-center gap-[8px] sm:flex-nowrap sm:justify-start xl:mt-[26px] xl:gap-[12px]">
-          {fees.map((f) => (
-            <li key={f.label}>
-              <a href="#pricing" className={`btn-base1 hover whitespace-nowrap ${focusRing}`}>
-                {f.label}
-                <b className="ml-[8px] font-semibold">{gbp(f.price)}</b>
-              </a>
+      {buttons?.length ? (
+        <ul className="mt-[18px] flex flex-wrap justify-center gap-[8px] sm:justify-start xl:mt-[26px] xl:flex-nowrap xl:gap-[12px]">
+          {buttons.map((b, i) => (
+            <li key={`${b.text}-${i}`}>
+              <Link href={b.link} {...(/^https?:/.test(b.link) ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={`btn-base1 hover whitespace-nowrap ${focusRing}`}>
+                {(() => {
+                  // "ADHD Assessment £995": the amount is shown in bold, as on the approved page
+                  const m = b.text.match(/^(.*?)\s*(£\s?\d[\d,]*(?:\.\d{1,2})?)\s*$/);
+                  return m && m[1] ? (
+                    <>
+                      {m[1]}
+                      <b className="ml-[8px] font-semibold">{m[2].replace(/\s/g, "")}</b>
+                    </>
+                  ) : (
+                    b.text
+                  );
+                })()}
+              </Link>
             </li>
           ))}
         </ul>
@@ -408,25 +418,27 @@ export function Related({ section, alt, services }) {
 }
 
 /* ── clinic map (once per page) ─────────────────────── */
-const CLINIC = "Ashford House, Walsgrave Triangle Business Park, Eden Road, Coventry CV2 2TB";
-export function ClinicMap({ alt, intro }) {
-  const q = encodeURIComponent(CLINIC);
+export function ClinicMap({ alt, title, description, address, embed, link }) {
   return (
     <Section alt={alt} id="clinic">
       <div className="grid gap-[20px] lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] xl:gap-[40px]">
         <div className="lg:self-center">
-          <SectionHead title="Our Skyline Clinic" className="!mb-[8px]" />
+          {title ? <SectionHead title={title} className="!mb-[8px]" /> : null}
           <FadeUp delay={0.08}>
-            {intro ? <p>{intro}</p> : null}
-            <p className={intro ? "font-medium" : ""}>{CLINIC}</p>
-            <a href={`https://www.google.com/maps/search/?api=1&query=${q}`} target="_blank" rel="noopener noreferrer" className={textLink}>
-              Open in Maps <Arrow />
-            </a>
+            {description ? renderHtml(description) : null}
+            {address ? <div className={description ? "font-medium" : ""}>{renderHtml(address)}</div> : null}
+            {link ? (
+              <a href={link} target="_blank" rel="noopener noreferrer" className={textLink}>
+                Open in Maps <Arrow />
+              </a>
+            ) : null}
           </FadeUp>
         </div>
-        <FadeUp delay={0.1} className="relative h-[300px] overflow-hidden rounded-[10px] bg-[#e6ede2] md:h-[380px] 2xl:h-[440px]">
-          <iframe title="Skyline Hospitals map" src={`https://maps.google.com/maps?q=${q}&t=k&z=16&output=embed`} className="absolute inset-0 h-full w-full border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
-        </FadeUp>
+        {embed ? (
+          <FadeUp delay={0.1} className="relative h-[300px] overflow-hidden rounded-[10px] bg-[#e6ede2] md:h-[380px] 2xl:h-[440px]">
+            <iframe title="Skyline Hospitals map" src={embed} className="absolute inset-0 h-full w-full border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+          </FadeUp>
+        ) : null}
       </div>
     </Section>
   );

@@ -12,8 +12,13 @@ export function BookingFormContextProvider({ children }) {
     source: null,
   });
 
+  // The service whose page is open (set by service pages). Buttons that open the form without naming a service
+  // (e.g. "Make an Enquiry") then preselect it. Buttons that pass their own slug/source (consultants) are unaffected.
+  const [pageService, setPageService] = useState(null);
+
   const openDialog = (data = {}) => {
-    setData(data);
+    const withService = data.slug == null && pageService != null ? { ...data, slug: pageService, source: "services" } : data;
+    setData(withService);
     setIsOpen(true);
   };
 
@@ -41,6 +46,7 @@ export function BookingFormContextProvider({ children }) {
         showSuccess,
         openSuccess,
         closeSuccess,
+        setPageService,
       }}
     >
       {children}

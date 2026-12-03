@@ -540,7 +540,7 @@ textarea:-webkit-autofill:focus {
   z-index: -1;
 }
 
-/* ===== v2 service pages (/v2/service/[slug]) ===== */
+/* ===== redesigned service pages (/service/[slug]) ===== */
 /* Service pages: one authored entrance (headline rise) */
 @keyframes svcRise {
   from { opacity: 0; transform: translateY(16px); }
@@ -567,4 +567,37 @@ textarea:-webkit-autofill:focus {
   .service-page [class*="text-[11px]"] { font-size: 14px !important; }
   .service-page [class*="text-[12px]"] { font-size: 14px !important; }
   .service-page [class*="text-[13px]"] { font-size: 15px !important; }
+}
+
+
+/* Floating WhatsApp button: two soft rings pulse out from it, and the whole button does a quick double jump every few seconds */
+.wa-float {
+  animation: waJump 3.6s ease-in-out infinite;
+}
+.wa-float:hover { animation-play-state: paused; }
+.wa-float::before,
+.wa-float::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: #25d366;
+  opacity: 0;
+  z-index: -1;
+  animation: waPulse 2.4s ease-out infinite;
+}
+.wa-float::after { animation-delay: 1.2s; }
+@keyframes waPulse {
+  0% { transform: scale(1); opacity: 0.45; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+@keyframes waJump {
+  0%, 38%, 100% { transform: translateY(0); }
+  8% { transform: translateY(-18px); }
+  16% { transform: translateY(0); }
+  23% { transform: translateY(-9px); }
+  30% { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wa-float, .wa-float::before, .wa-float::after { animation: none; }
 }

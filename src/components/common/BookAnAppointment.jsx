@@ -280,7 +280,7 @@ export default function BookAnAppointment({ services, reasons, insurance }) {
                     flex items-center justify-center 
                     transition-all duration-100 bg-base2 hover leading-0"
         >
-          Book An Appointment
+          Make an Enquiry
         </AlertDialogTrigger>
         <AlertDialogTitle asChild><div className="sr-only">menu</div></AlertDialogTitle>
         <AlertDialogContent
