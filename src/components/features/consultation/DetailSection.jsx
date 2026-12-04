@@ -114,7 +114,7 @@ export default function DetailSection({ basicInfo, languages, specialInterests, 
                   <AccordionTrigger className={`${accordionTrigger}`}>Languages Spoken</AccordionTrigger>
                   <AccordionContent className="py-[10px] 3xl:py-[20px] [&>p]:mb-0">
                     <div className="flex flex-wrap">
-                      {languages?.map((item, index) => (
+                      {/* {languages?.map((item, index) => (
                         <div className="p-[5px]">
                           <div
                             className="text-[8px] xl:text-[10px] 2xl:text-[11px] 3xl:text-[14px] text-[#212121] border border-[rgba(33,33,33,0.3)]
@@ -132,7 +132,7 @@ export default function DetailSection({ basicInfo, languages, specialInterests, 
                             <span className="px-[5px]">{item?.name}</span>
                           </div>
                         </div>
-                      ))}
+                      ))} */}
                     </div>
                   </AccordionContent>
                 </AccordionItem>

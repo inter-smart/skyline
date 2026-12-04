@@ -70,9 +70,9 @@ export default function ConditionSection({ sub_title, title, description, condit
             {sub_title}
           </Heading>
           <Heading
-            as="h1"
+            as="h2"
             size="heading1"
-            className="text-center xs:text-start font-unna text-black mb-[15px] sm:mb-[15px] xl:mb-[20px] 2xl:mb-[30px] lg:whitespace-nowrap"
+            className="text-center xs:text-start font-unna text-black mb-[15px] sm:mb-[15px] xl:mb-[20px] 2xl:mb-[30px]"
           >
             {title}
           </Heading>

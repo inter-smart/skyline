@@ -39,8 +39,8 @@ export default function FaqSection({ sub_title, title, description, faqData = da
   if (image) {
     return (
       <section className="py-[24px] lg:py-[32px] 2xl:py-[44px]">
-        <div className="container grid items-stretch gap-[20px] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:gap-[40px]">
-          <div className="relative min-h-[260px] overflow-hidden rounded-[12px] bg-[#e9e9e9] lg:min-h-full">
+        <div className="container grid items-start gap-[20px] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:gap-[40px]">
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[12px] bg-[#e9e9e9] lg:sticky lg:top-28 lg:aspect-[4/5]">
             <Image src={image} alt="" fill sizes="(min-width:1024px) 40vw, 100vw" className="object-cover" />
             <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-base2/50 via-transparent via-45% to-transparent" />
           </div>

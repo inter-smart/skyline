@@ -50,7 +50,7 @@ export default function ProcedureSection({
                         {sub_title}
                     </Heading>
                     <Heading
-                        as="h1"
+                        as="h2"
                         size="heading1"
                         className="text-center xs:text-start font-unna text-black !mb-[8px] !xl:mb-[10px] !2xl:mb-[10px] !3xl:mb-[10px]"
                     >
@@ -92,8 +92,8 @@ export default function ProcedureSection({
                     ) : null}
                 </div>
 
-                {path ? <div className="w-full md:w-[55%] xl:w-[52%]">
-                    <div className="w-full h-full overflow-hidden rounded-[4px]">
+                {path ? <div className="w-full md:sticky md:top-28 md:w-[55%] md:self-start xl:w-[52%]">
+                    <div className="aspect-[805/495] w-full overflow-hidden rounded-[4px]">
                         <Image
                             src={path}
                             alt={alt? alt: "Image"}

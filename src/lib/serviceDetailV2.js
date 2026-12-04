@@ -7,7 +7,6 @@
 import { cache } from "react";
 import { fetchFromAPI } from "@/lib/api";
 import { BOOK_ONLINE_URL } from "@/lib/utils";
-
 // One fetch per request (shared by generateMetadata and the page).
 // -> { shape: "new", service, site } | { shape: "legacy", data } | null (not found / API error)
 export const getServiceDetail = cache(async (slug) => {

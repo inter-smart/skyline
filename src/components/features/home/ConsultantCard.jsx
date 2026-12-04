@@ -82,7 +82,7 @@ export default function ConsultantCard({ item, expanded, toggleExpand }) {
                 <strong className="font-medium">{item?.experience}</strong> Years Experience
               </li>
             )}
-            {item?.languages && (
+            {/* {item?.languages && (
               <li
                 className="relative text-[12px] 2xl:text-[13px] 3xl:text-[16px] text-[#212121] font-normal pl-[20px] 3xl:pl-[25px]
 before:absolute before:top-[0px] before:3xl:top-[4px] before:left-0 before:w-[11px] before:h-[11px] before:2xl:w-[14px] before:2xl:h-[14px] before:3xl:w-[17px] before:3xl:h-[17px]
@@ -96,7 +96,7 @@ before:bg-[url('/images/expertIcon.svg')] before:bg-no-repeat before:bg-contain 
                   </strong>
                 ))}
               </li>
-            )}
+            )} */}
           </ul>
 
           <div className="text-[11px] 2xl:text-[13px] 3xl:text-[16px] text-[#671448] font-medium mb-[10px] 3xl:mb-[15px]">Specialization</div>

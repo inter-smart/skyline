@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Heading } from "@/components/layout/Heading";
@@ -34,24 +35,28 @@ export function ServiceHero({ sub_title, title, description, image, image_mobile
   return (
     <InnerHero tall type="image" path={image || "/images/serviceDetailBg.jpg"} path_mob={image_mobile || image || "/images/serviceDetailBg.jpg"} alt={alt} sub_title={sub_title} title={title} description={description}>
       {buttons?.length ? (
-        <ul className="mt-[18px] flex flex-wrap justify-center gap-[8px] sm:justify-start xl:mt-[26px] xl:flex-nowrap xl:gap-[12px]">
+        <ul className="mt-[18px] flex flex-wrap justify-center gap-[8px] sm:justify-start xl:mt-[26px] xl:w-[960px] 2xl:w-[1240px] xl:max-w-[calc(100vw-140px)] xl:gap-[12px]">
           {buttons.map((b, i) => (
-            <li key={`${b.text}-${i}`}>
-              <Link href={b.link} {...(/^https?:/.test(b.link) ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={`btn-base1 hover whitespace-nowrap ${focusRing}`}>
-                {(() => {
-                  // "ADHD Assessment £995": the amount is shown in bold, as on the approved page
-                  const m = b.text.match(/^(.*?)\s*(£\s?\d[\d,]*(?:\.\d{1,2})?)\s*$/);
-                  return m && m[1] ? (
-                    <>
-                      {m[1]}
-                      <b className="ml-[8px] font-semibold">{m[2].replace(/\s/g, "")}</b>
-                    </>
-                  ) : (
-                    b.text
-                  );
-                })()}
-              </Link>
-            </li>
+            <Fragment key={`${b.text}-${i}`}>
+              <li className="max-w-full">
+                <Link href={b.link} {...(/^https?:/.test(b.link) ? { target: "_blank", rel: "noopener noreferrer" } : {})} className={`btn-base1 hover max-w-full whitespace-normal text-center max-sm:h-auto max-sm:min-h-[32px] max-sm:py-[8px] max-sm:!leading-[1.3] sm:whitespace-nowrap ${focusRing}`}>
+                  {(() => {
+                    // "ADHD Assessment £995": the amount is shown in bold, as on the approved page
+                    const m = b.text.match(/^(.*?)\s*(£\s?\d[\d,]*(?:\.\d{1,2})?)\s*$/);
+                    return m && m[1] ? (
+                      <span>
+                        {m[1]}
+                        <b className="ml-[8px] whitespace-nowrap font-semibold">{m[2].replace(/\s/g, "")}</b>
+                      </span>
+                    ) : (
+                      b.text
+                    );
+                  })()}
+                </Link>
+              </li>
+              {/* desktop: start a new row after every 3rd button (rows still wrap further if they run out of space) */}
+              {(i + 1) % 3 === 0 && i < buttons.length - 1 ? <li aria-hidden="true" className="hidden h-0 basis-full xl:block" /> : null}
+            </Fragment>
           ))}
         </ul>
       ) : null}

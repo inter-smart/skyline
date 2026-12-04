@@ -231,7 +231,7 @@ export default function HeaderClient({ site_settings, social_links, services, re
                                   </a>
                                 </div>
                                 <div className={`${cmnMenuClass} font-normal mb-[12px] flex items-center`} aria-label="email_link">
-                                  Emergency:{" "}
+                                  Call Us:{" "}
                                   <a href={`tel:${site_settings?.emergency_phone_number || "024 7XXX XXXX"}`} className="flex items-center pl-1">
                                     {site_settings?.emergency_phone_number || "024 7XXX XXXX"}
                                   </a>
@@ -352,7 +352,7 @@ export default function HeaderClient({ site_settings, social_links, services, re
                     </a>
                   </div>
                   <div className={`${cmnMenuClass} font-normal mb-[12px] flex items-center`} aria-label="email_link">
-                    Emergency:{" "}
+                    Call Us:{" "}
                     <a href={`tel:${site_settings?.emergency_phone_number || "024 7XXX XXXX"}`} className="flex items-center pl-1">
                       {site_settings?.emergency_phone_number || "024 7XXX XXXX"}
                     </a>
