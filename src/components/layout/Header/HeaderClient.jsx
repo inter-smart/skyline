@@ -185,7 +185,7 @@ export default function HeaderClient({
                       </div>
                       <div className="w-[calc(100%-15px)] 3xl:w-[calc(100%-20px)] pl-[10px]">
                         <div className="text-[10px] xl:text-[12px] 2xl:text-[14px] 3xl:text-[18px] text-[#333333] leading-none mb-[1px] 3xl:mb-[2px]">
-                          Call Emergency
+                          Call Us
                         </div>
                         <Link
                           href={`tel:${site_settings?.emergency_phone_number || "024 123 456 789"}`}
@@ -305,7 +305,7 @@ export default function HeaderClient({
                                   className={`${cmnMenuClass} font-normal mb-[12px] flex items-center`}
                                   aria-label="email_link"
                                 >
-                                  Emergency:{" "}
+                                  Call Us:{" "}
                                   <a
                                     href={`tel:${site_settings?.emergency_phone_number || "024 7XXX XXXX"}`}
                                     className="flex items-center pl-1"
@@ -490,7 +490,7 @@ export default function HeaderClient({
                     className={`${cmnMenuClass} font-normal mb-[12px] flex items-center`}
                     aria-label="email_link"
                   >
-                    Emergency:{" "}
+                    Call Us:{" "}
                     <a
                       href={`tel:${site_settings?.emergency_phone_number || "024 7XXX XXXX"}`}
                       className="flex items-center pl-1"
