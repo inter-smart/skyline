@@ -161,7 +161,7 @@ export default function HeaderClient({ site_settings, social_links, services, re
                       </div>
                       <div className="w-[calc(100%-15px)] 3xl:w-[calc(100%-20px)] pl-[10px]">
                         <div className="text-[10px] xl:text-[12px] 2xl:text-[14px] 3xl:text-[18px] text-[#333333] leading-none mb-[1px] 3xl:mb-[2px]">
-                          Call Us
+                          Call Us Call Us
                         </div>
                         <Link
                           href={`tel:${site_settings?.emergency_phone_number || "024 123 456 789"}`}
